@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MS PixelMagic AI • AI Photo Enhancer (100% Ad-Free)</title>
+  <style>
+    :root {
+      --bg-deep: #070414;
+      --bg-panel: rgba(20, 14, 44, 0.72);
+      --bg-panel-strong: rgba(26, 18, 56, 0.92);
+      --border-soft: rgba(168, 85, 247, 0.34);
+      --border-cyan: rgba(56, 189, 248, 0.5);
+      --purple: #9333ea;
+      --violet: #7c3aed;
+      --pink: #ec4899;
+      --cyan: #06b6d4;
+      --sky: #38bdf8;
+      --orange: #f97316;
+      --green: #22c55e;
+      --danger: #ef4444;
+      --text-main: #ffffff;
+      --text-muted: #bfb4e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(124, 58, 237, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(6, 182, 212, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 50% 62%, rgba(147, 51, 234, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .ambient-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 24%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(2px 2px at 84% 18%, rgba(56,189,248,0.75), transparent),
+        radial-gradient(2.5px 2.5px at 26% 68%, rgba(192,132,252,0.7), transparent),
+        radial-gradient(2px 2px at 74% 52%, rgba(249,115,22,0.65), transparent),
+        radial-gradient(2px 2px at 91% 78%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.5px 1.5px at 42% 14%, rgba(255,255,255,0.6), transparent);
+      opacity: 0.7;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+    }
+
+    /* ==================== TOP NAVBAR ==================== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: rgba(13, 9, 30, 0.82);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-cam {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #6366f1, #9333ea 55%, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.65), inset 0 1px 1px rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-name .ms-tag {
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(25, 17, 56, 0.75);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: #d8d0f2;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .nav-pills a.active,
+    .nav-pills a:hover {
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+    }
+
+    .adfree-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.28);
+      white-space: nowrap;
+    }
+
+    /* ==================== HERO HEADER ==================== */
+    .hero-section {
+      text-align: center;
+      padding: 24px 8px 16px;
+      position: relative;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+    }
+
+    .sparkle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f3e8ff;
+      background: rgba(124, 58, 237, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      box-shadow: 0 0 16px rgba(147, 51, 234, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 6.8vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #c084fc 0%, #38bdf8 52%, #e879f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.35));
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero-desc strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .mascot-wrap {
+      width: 82px;
+      height: 82px;
+      position: relative;
+      flex-shrink: 0;
+      animation: floatGentle 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* ==================== MAIN WORKSPACE STAGE ==================== */
+    .workspace-card {
+      background: linear-gradient(180deg, rgba(22, 15, 50, 0.82) 0%, rgba(13, 9, 32, 0.9) 100%);
+      border: 1.5px solid rgba(168, 85, 247, 0.42);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow:
+        0 0 36px rgba(124, 58, 237, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      margin-bottom: 18px;
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      height: 62vh;
+      max-height: 76vh;
+      border-radius: 20px;
+      background: rgba(8, 5, 22, 0.88);
+      border: 2px dashed rgba(56, 189, 248, 0.55);
+      box-shadow: inset 0 0 30px rgba(56, 189, 248, 0.12);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stage-box.drag-over {
+      border-color: #c084fc;
+      box-shadow: inset 0 0 40px rgba(168, 85, 247, 0.32);
+    }
+
+    .stage-box.has-image {
+      border-style: solid;
+      border-color: rgba(168, 85, 247, 0.55);
+      min-height: 460px;
+      height: 68vh;
+      max-height: 80vh;
+    }
+
+    .upload-prompt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 18px;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .cloud-orb {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.32), rgba(124, 58, 237, 0.18) 65%, transparent 72%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      animation: floatGentle 3s ease-in-out infinite;
+    }
+
+    .upload-prompt h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .upload-prompt p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .choose-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+      border: 1.5px solid rgba(196, 181, 253, 0.65);
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.6), inset 0 1px 1px rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .choose-btn:active {
+      transform: scale(0.96);
+    }
+
+    .format-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      color: #9e93c4;
+      font-weight: 600;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+      background: #05030e;
+    }
+
+    .change-photo-chip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      display: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 8, 28, 0.82);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .scan-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 4, 20, 0.48);
+      display: none;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #e879f9, #38bdf8, transparent);
+      box-shadow: 0 0 18px #38bdf8, 0 0 32px #c084fc;
+      animation: scanSweep 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 4%; }
+      50% { top: 94%; }
+      100% { top: 4%; }
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: none;
+      overflow: hidden;
+      background: #05030e;
+      touch-action: none;
+      user-select: none;
+      cursor: ew-resize;
+    }
+
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .after-mask {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2.5px;
+      background: #ffffff;
+      box-shadow: 0 0 14px #38bdf8, 0 0 24px #a855f7;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .divider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9333ea, #06b6d4);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      pointer-events: none;
+      z-index: 13;
+    }
+
+    .ba-pill {
+      position: absolute;
+      top: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(9, 6, 22, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+      z-index: 14;
+    }
+
+    .ba-before { left: 14px; color: #e2e8f0; }
+    .ba-after { right: 14px; color: #38bdf8; border-color: rgba(56, 189, 248, 0.65); }
+
+    /* ==================== UNIQUE GLOWING MODE BUTTONS ==================== */
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mode-card-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(168, 85, 247, 0.28);
+      background: rgba(24, 17, 52, 0.82);
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mode-card-btn:active { transform: scale(0.98); }
+
+    .mode-card-btn.purple-active {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.62), rgba(79, 70, 229, 0.45));
+      border-color: #d8b4fe;
+      box-shadow: 0 0 22px rgba(147, 51, 234, 0.55), inset 0 1px 1px rgba(255,255,255,0.35);
+    }
+
+    .mode-card-btn.cyan-active {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.58), rgba(37, 99, 235, 0.42));
+      border-color: #67e8f9;
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.52), inset 0 1px 1px rgba(255,255,255,0.35);
+    }
+
+    .mode-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-label {
+      font-size: 14px;
+      font-weight: 800;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .mode-desc {
+      font-size: 11.5px;
+      color: #d8d0f2;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ==================== ICONIC PURPLE-TO-ORANGE CTA BUTTON ==================== */
+    .cta-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .enhance-cta {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      background: linear-gradient(90deg, #7c3aed 0%, #c026d3 45%, #f97316 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow:
+        0 0 28px rgba(192, 38, 211, 0.55),
+        0 0 16px rgba(249, 115, 22, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .enhance-cta:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .enhance-cta:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .trust-strip {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #c7bce8;
+      font-weight: 500;
+    }
+
+    /* ==================== CIRCULAR RING PROGRESS + STOP CARD ==================== */
+    .progress-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(20, 14, 48, 0.94), rgba(12, 10, 34, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .progress-panel.show {
+      display: flex;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .ring-box svg {
+      transform: rotate(-90deg);
+      width: 72px;
+      height: 72px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 6;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 188.5;
+      stroke-dashoffset: 188.5;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .progress-body {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .progress-body h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .progress-body p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .linear-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .linear-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9333ea, #38bdf8, #f97316);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      transition: width 0.35s ease;
+    }
+
+    .progress-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .magic-wand-glow {
+      font-size: 28px;
+      filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.85));
+      animation: floatGentle 2s ease-in-out infinite;
+    }
+
+    .stop-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(248, 113, 113, 0.8);
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+      white-space: nowrap;
+    }
+
+    .stop-btn:active {
+      transform: scale(0.95);
+      background: rgba(239, 68, 68, 0.42);
+    }
+
+    /* ==================== RESULT ACTIONS ==================== */
+    .result-bar {
+      display: none;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .result-bar.show {
+      display: grid;
+    }
+
+    .download-btn {
+      padding: 15px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+    }
+
+    .reset-btn {
+      padding: 15px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(192, 132, 252, 0.48);
+      background: rgba(30, 20, 62, 0.88);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast-msg {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* ==================== FEATURE PILLS ==================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .feature-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .feat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .feat-fast {
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.3);
+    }
+
+    .feat-quality {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
+    }
+
+    .feat-free {
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      box-shadow: 0 0 16px rgba(236, 72, 153, 0.3);
+    }
+
+    .feature-card h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .feature-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==================== INFO SECTIONS ==================== */
+    .info-section {
+      background: var(--bg-panel);
+      border: 1px solid rgba(168, 85, 247, 0.26);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #e9d5ff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .step-item {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(12, 8, 28, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #9333ea, #06b6d4);
+      margin-bottom: 8px;
+    }
+
+    .step-item h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .about-box {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(12, 8, 28, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .about-box strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    /* ==================== CONTACT CARDS (LOGOS + SHORT LABELS, NO RAW URLS) ==================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(14, 10, 34, 0.85);
+      border: 1.5px solid rgba(168, 85, 247, 0.35);
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-card:hover,
+    .contact-card:active {
+      transform: translateY(-2px);
+      border-color: #c084fc;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.35);
+    }
+
+    .contact-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-ig {
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #8b5cf6 100%);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+    }
+
+    .logo-zone {
+      background: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .contact-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .contact-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==================== FOOTER & POLICY TRIGGERS ==================== */
+    .footer {
+      text-align: center;
+      padding: 14px 8px 6px;
+      font-size: 12px;
+      color: #9e93c4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .policy-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .policy-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(22, 15, 48, 0.85);
+      color: #e0f2fe;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .policy-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #38bdf8;
+    }
+
+    /* ==================== PRIVACY & TERMS MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 2, 12, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      background: var(--bg-panel-strong);
+      border: 1.5px solid rgba(168, 85, 247, 0.52);
+      box-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
+      padding: 20px 18px;
+      color: #fff;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .modal-head h3 {
+      font-size: 18px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #e9d5ff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .policy-item {
+      margin-bottom: 12px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(10, 7, 24, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+    }
+
+    .policy-item h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #e9d5ff;
+      margin-bottom: 3px;
+    }
+
+    .policy-item p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ==================== RESPONSIVE MOBILE TUNING ==================== */
+    @media (max-width: 720px) {
+      .navbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .nav-pills {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+      }
+      .nav-pills a {
+        flex: 1;
+        justify-content: center;
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+      .features-grid,
+      .steps-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .mascot-wrap {
+        width: 68px;
+        height: 68px;
+      }
+      .stage-box {
+        min-height: 360px;
+        height: 54vh;
+      }
+      .stage-box.has-image {
+        min-height: 440px;
+        height: 66vh;
+      }
+      .mode-label {
+        font-size: 13px;
+      }
+      .progress-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-stars" aria-hidden="true"></div>
+
+  <div class="page-shell" id="home">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="navbar">
+      <a href="#home" class="brand-link">
+        <div class="brand-cam" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 8.5C4 7.4 4.9 6.5 6 6.5H7.7L9.2 4.5H14.8L16.3 6.5H18C19.1 6.5 20 7.4 20 8.5V17.5C20 18.6 19.1 19.5 18 19.5H6C4.9 19.5 4 18.6 4 17.5V8.5Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="13" r="3.4" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name"><span class="ms-tag">MS</span> PixelMagic AI</span>
+          <span class="brand-sub">AI Photo Enhancer</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Main navigation">
+        <a href="#home" class="active">🏠 Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="adfree-pill">🛡️ 100% Ad-Free ✨</div>
+    </header>
+
+    <!-- HERO SECTION WITH LIVELY AI MASCOT -->
+    <section class="hero-section">
+      <div class="hero-top-row">
+        <div class="hero-copy">
+          <div class="sparkle-pill">✨ Make Every Photo Beautiful ✨</div>
+          <h1 class="hero-title">AI Photo Enhancer</h1>
+          <p class="hero-desc">
+            Enhance your images with <strong>Cloud GPU AI</strong> (CodeFormer &amp; Real-ESRGAN).
+            Sharper details, 4x HD quality — keeps your phone cool.
+          </p>
+        </div>
+
+        <div class="mascot-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="100%" height="100%">
+            <defs>
+              <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5f3ff"/>
+                <stop offset="100%" stop-color="#c4b5fd"/>
+              </linearGradient>
+              <linearGradient id="ringOrbit" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="60" cy="86" rx="48" ry="13" fill="none" stroke="url(#ringOrbit)" stroke-width="3.5" opacity="0.85"/>
+            <line x1="60" y1="14" x2="60" y2="26" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="11" r="5" fill="#38bdf8"/>
+            <rect x="28" y="25" width="64" height="44" rx="20" fill="url(#botBody)" stroke="#8b5cf6" stroke-width="2.5"/>
+            <rect x="36" y="34" width="48" height="26" rx="12" fill="#0c0720"/>
+            <path d="M46 47 C48 42, 53 42, 55 47" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M65 47 C67 42, 72 42, 74 47" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M55 53 Q60 58 65 53" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <rect x="40" y="72" width="40" height="28" rx="12" fill="url(#botBody)" stroke="#8b5cf6" stroke-width="2.5"/>
+            <rect x="48" y="79" width="24" height="14" rx="5" fill="#6d28d9"/>
+            <text x="60" y="90" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900" font-family="sans-serif">AI</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN ENHANCER WORKSPACE -->
+    <section class="workspace-card">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/*" hidden />
+
+      <div class="stage-box" id="stageBox">
+        <div class="upload-prompt" id="uploadPrompt">
+          <div class="cloud-orb" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="cloudG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#9333ea"/>
+                </linearGradient>
+              </defs>
+              <path d="M20 48H46C52.6 48 58 42.6 58 36C58 29.8 53.3 24.7 47.3 24.1C45.3 16.5 38.4 11 30.2 11C20.6 11 12.8 18.8 12.8 28.4C12.8 29 12.8 29.5 12.9 30.1C8.4 31.6 5 35.9 5 41C5 44.9 8.1 48 12 48H20Z" fill="url(#cloudG)"/>
+              <path d="M32 42V25M32 25L25 32M32 25L39 32" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2>Upload Your Image</h2>
+          <p>Drag &amp; drop or browse your device</p>
+          <div class="choose-btn">📁 Choose Image</div>
+          <div class="format-note">JPG • PNG • WEBP</div>
+        </div>
+
+        <img id="previewImg" class="preview-img" alt="Uploaded photo preview" />
+        <button type="button" class="change-photo-chip" id="changePhotoBtn">🔄 Change Photo</button>
+
+        <div class="scan-overlay" id="scanOverlay">
+          <div class="scan-beam"></div>
+        </div>
+
+        <div class="compare-stage" id="compareStage">
+          <img id="beforeImg" class="compare-img" alt="Before enhancement" />
+          <div class="after-mask" id="afterMask">
+            <img id="afterImg" class="compare-img" alt="After HD enhancement" />
+          </div>
+          <span class="ba-pill ba-before">Before</span>
+          <span class="ba-pill ba-after">After 4x HD</span>
+          <div class="divider-line" id="dividerLine"></div>
+          <div class="divider-knob" id="dividerKnob">↔</div>
+        </div>
+      </div>
+
+      <!-- UNIQUE MODE BUTTONS -->
+      <div class="mode-row">
+        <button type="button" class="mode-card-btn purple-active" id="modeUpscale" onclick="setMode('4x')">
+          <div class="mode-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </div>
+          <div>
+            <span class="mode-label">4x Upscale</span>
+            <span class="mode-desc">Higher Resolution</span>
+          </div>
+        </button>
+
+        <button type="button" class="mode-card-btn" id="modeFace" onclick="setMode('face')">
+          <div class="mode-icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="mode-label">AI Enhance</span>
+            <span class="mode-desc">Better Details</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- MAIN ENHANCE CTA -->
+      <div class="cta-wrap" id="ctaWrap">
+        <button type="button" class="enhance-cta" id="enhanceBtn" disabled>
+          <span>⚡</span>
+          <span>Enhance My Photo</span>
+          <span>→</span>
+        </button>
+        <div class="trust-strip">🛡️ No ads • No watermark • Simple &amp; Free</div>
+      </div>
+
+      <!-- CIRCULAR RING PROGRESS + STOP BUTTON -->
+      <div class="progress-panel" id="progressPanel">
+        <div class="ring-box">
+          <svg viewBox="0 0 72 72">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9333ea"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#f97316"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="36" cy="36" r="30"></circle>
+            <circle class="ring-fg" id="ringFg" cx="36" cy="36" r="30"></circle>
+          </svg>
+          <div class="ring-pct" id="ringPct">0%</div>
+        </div>
+
+        <div class="progress-body">
+          <h3 id="progressHeading">Enhancing Your Photo...</h3>
+          <p id="progressSub">AI is working its magic ✨</p>
+          <div class="linear-track">
+            <div class="linear-fill" id="linearFill"></div>
+          </div>
+        </div>
+
+        <div class="progress-right">
+          <span class="magic-wand-glow" aria-hidden="true">🪄</span>
+          <button type="button" class="stop-btn" id="stopBtn">⏹ Stop</button>
+        </div>
+      </div>
+
+      <!-- DOWNLOAD & NEW PHOTO BAR -->
+      <div class="result-bar" id="resultBar">
+        <button type="button" class="download-btn" id="downloadBtn">⬇ Download HD Photo</button>
+        <button type="button" class="reset-btn" id="newPhotoBtn">🔄 New Photo</button>
+      </div>
+
+      <div class="toast-msg" id="toastMsg"></div>
+    </section>
+
+    <!-- FEATURE HIGHLIGHTS -->
+    <section class="features-grid" aria-label="Highlights">
+      <div class="feature-card">
+        <div class="feat-icon feat-fast">⚡</div>
+        <div>
+          <h3>Super Fast</h3>
+          <p>In Seconds</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon feat-quality">💎</div>
+        <div>
+          <h3>Ultra Quality</h3>
+          <p>4K Output</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon feat-free">❤️</div>
+        <div>
+          <h3>100% Free</h3>
+          <p>Forever</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="info-section" id="how-it-works">
+      <h2 class="section-heading">How It Works</h2>
+      <div class="steps-grid">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <h4>Upload Your Photo</h4>
+          <p>Pick any blurry portrait, old photo, or low-resolution JPG, PNG, or WEBP image.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <h4>Choose AI Mode</h4>
+          <p>Select 4x Upscale for crisp resolution or AI Enhance for natural face restoration.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <h4>Compare &amp; Save HD</h4>
+          <p>Drag the Before/After slider to inspect the result and download watermark-free.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & CONTACT (LOGOS + SHORT LABELS) -->
+    <section class="info-section" id="about">
+      <h2 class="section-heading">About &amp; Contact</h2>
+      <div class="about-box">
+        <strong>Privacy-First Cloud AI</strong>
+        MS PixelMagic AI is part of the MS AI Zone ecosystem. Photos are enhanced on secure Cloud GPUs so your phone stays cool and fast—with no permanent storage and zero watermarks.
+      </div>
+
+      <div class="contact-grid" id="contact">
+        <a href="https://www.instagram.com/ms_ai_zone/" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-logo logo-ig" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"></circle>
+            </svg>
+          </div>
+          <div class="contact-meta">
+            <span class="contact-title">AI Photo Prompts &amp; DM</span>
+            <span class="contact-sub">Instagram • @ms_ai_zone</span>
+          </div>
+        </a>
+
+        <a href="https://sagorremix999-netizen.github.io/ms-ai-zone/" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-logo logo-zone" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.8 8.8L22 12L14.8 15.2L12 22L9.2 15.2L2 12L9.2 8.8L12 2Z"></path>
+            </svg>
+          </div>
+          <div class="contact-meta">
+            <span class="contact-title">Explore Prompt Library</span>
+            <span class="contact-sub">MS AI Zone • Free Prompts</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER WITH PRIVACY POLICY & TERMS -->
+    <footer class="footer">
+      <div class="policy-links">
+        <button type="button" class="policy-btn" onclick="openPolicyModal('privacy')">🔒 Privacy Policy</button>
+        <button type="button" class="policy-btn" onclick="openPolicyModal('terms')">📜 Terms of Use</button>
+      </div>
+      <span>© MS PixelMagic AI • Built for Clean, Fast HD Enhancement</span>
+    </footer>
+  </div>
+
+  <!-- PRIVACY POLICY & TERMS MODAL -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Privacy Policy</h3>
+        <button type="button" class="modal-close" onclick="closePolicyModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_ENDPOINT = "/api/enhance";
+
+    const fileInput = document.getElementById("fileInput");
+    const stageBox = document.getElementById("stageBox");
+    const uploadPrompt = document.getElementById("uploadPrompt");
+    const previewImg = document.getElementById("previewImg");
+    const changePhotoBtn = document.getElementById("changePhotoBtn");
+    const scanOverlay = document.getElementById("scanOverlay");
+
+    const compareStage = document.getElementById("compareStage");
+    const beforeImg = document.getElementById("beforeImg");
+    const afterImg = document.getElementById("afterImg");
+    const afterMask = document.getElementById("afterMask");
+    const dividerLine = document.getElementById("dividerLine");
+    const dividerKnob = document.getElementById("dividerKnob");
+
+    const modeUpscale = document.getElementById("modeUpscale");
+    const modeFace = document.getElementById("modeFace");
+    const ctaWrap = document.getElementById("ctaWrap");
+    const enhanceBtn = document.getElementById("enhanceBtn");
+
+    const progressPanel = document.getElementById("progressPanel");
+    const ringFg = document.getElementById("ringFg");
+    const ringPct = document.getElementById("ringPct");
+    const progressHeading = document.getElementById("progressHeading");
+    const progressSub = document.getElementById("progressSub");
+    const linearFill = document.getElementById("linearFill");
+    const stopBtn = document.getElementById("stopBtn");
+
+    const resultBar = document.getElementById("resultBar");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const newPhotoBtn = document.getElementById("newPhotoBtn");
+    const toastMsg = document.getElementById("toastMsg");
+
+    const policyModal = document.getElementById("policyModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 30;
+
+    let selectedMode = "4x";
+    let originalDataUrl = null;
+    let uploadPayloadUrl = null;
+    let enhancedDataUrl = null;
+    let activeAbort = null;
+    let progressInterval = null;
+
+    // Privacy Policy & Terms Content
+    const POLICY_CONTENT = {
+      privacy: {
+        title: "Privacy Policy • MS PixelMagic AI",
+        items: [
+          {
+            h: "1. No Permanent Image Storage",
+            p: "Photos you upload are processed temporarily in real time solely to generate your enhanced output. We do not store, archive, or sell your photos on our servers or cloud drives."
+          },
+          {
+            h: "2. Secure Cloud AI Processing",
+            p: "Images are transmitted over encrypted HTTPS connections to third-party Cloud GPU inference services (such as Hugging Face Spaces) and cleared right after processing."
+          },
+          {
+            h: "3. Full Ownership & Zero Watermarks",
+            p: "You retain 100% ownership of both your original and enhanced images. We never add watermarks or use your photos for training or promotion."
+          },
+          {
+            h: "4. Cookies & Future Advertising (Google AdSense)",
+            p: "No account or login is required to use this tool. To keep the service free, we may display third-party advertisements (such as Google AdSense) that use standard cookies to serve relevant ads."
+          }
+        ]
+      },
+      terms: {
+        title: "Terms of Use • MS PixelMagic AI",
+        items: [
+          {
+            h: "1. Acceptable & Legal Use",
+            p: "You agree to upload only images you own or have permission to edit. Uploading illegal, explicit, abusive, or copyright-infringing content is strictly prohibited."
+          },
+          {
+            h: "2. Cloud GPU Availability",
+            p: "This tool is provided free of charge on an 'as-is' basis. Processing speed may vary slightly depending on Cloud GPU server traffic."
+          },
+          {
+            h: "3. Updates to Policies",
+            p: "We may update our Privacy Policy or Terms of Use at any time as new features or ad partners are introduced. Continued use of the site constitutes acceptance of these terms."
+          }
+        ]
+      }
+    };
+
+    function openPolicyModal(type) {
+      const data = POLICY_CONTENT[type] || POLICY_CONTENT.privacy;
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = data.items
+        .map(item => `<div class="policy-item"><h4>${item.h}</h4><p>${item.p}</p></div>`)
+        .join("");
+      policyModal.classList.add("open");
+    }
+
+    function closePolicyModal() {
+      policyModal.classList.remove("open");
+    }
+
+    policyModal.addEventListener("click", (e) => {
+      if (e.target === policyModal) closePolicyModal();
+    });
+
+    function setMode(mode) {
+      selectedMode = mode;
+      modeUpscale.className = mode === "4x" ? "mode-card-btn purple-active" : "mode-card-btn";
+      modeFace.className = mode === "face" ? "mode-card-btn cyan-active" : "mode-card-btn";
+    }
+
+    function showToast(msg, color = "#fca5a5") {
+      toastMsg.style.color = color;
+      toastMsg.textContent = msg;
+    }
+
+    function prepareUploadImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image file."));
+        reader.onload = (ev) => {
+          const rawUrl = ev.target.result;
+          const img = new Image();
+          img.onerror = () => resolve({ previewUrl: rawUrl, payloadUrl: rawUrl });
+          img.onload = () => {
+            const MAX_DIM = 1400;
+            if (img.width <= MAX_DIM && img.height <= MAX_DIM) {
+              resolve({ previewUrl: rawUrl, payloadUrl: rawUrl });
+              return;
+            }
+            const scale = MAX_DIM / Math.max(img.width, img.height);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const optimized = canvas.toDataURL("image/jpeg", 0.92);
+            resolve({ previewUrl: rawUrl, payloadUrl: optimized });
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFileSelect(file) {
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("⚠️ Please choose a valid JPG, PNG, or WEBP image.");
+        return;
+      }
+      showToast("");
+      try {
+        const { previewUrl, payloadUrl } = await prepareUploadImage(file);
+        originalDataUrl = previewUrl;
+        uploadPayloadUrl = payloadUrl;
+
+        previewImg.src = originalDataUrl;
+        uploadPrompt.style.display = "none";
+        compareStage.style.display = "none";
+        resultBar.classList.remove("show");
+        stageBox.classList.add("has-image");
+
+        previewImg.style.display = "block";
+        changePhotoBtn.style.display = "inline-flex";
+        ctaWrap.style.display = "block";
+        enhanceBtn.disabled = false;
+      } catch (err) {
+        showToast("❌ " + err.message);
+      }
+    }
+
+    uploadPrompt.addEventListener("click", () => fileInput.click());
+    changePhotoBtn.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelect(e.target.files[0]);
+      }
+    });
+
+    stageBox.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      stageBox.classList.add("drag-over");
+    });
+    stageBox.addEventListener("dragleave", () => stageBox.classList.remove("drag-over"));
+    stageBox.addEventListener("drop", (e) => {
+      e.preventDefault();
+      stageBox.classList.remove("drag-over");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileSelect(e.dataTransfer.files[0]);
+      }
+    });
+
+    function setProgress(pct, subtitle) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      ringPct.textContent = `${clamped}%`;
+      const offset = RING_CIRCUMFERENCE - (clamped / 100) * RING_CIRCUMFERENCE;
+      ringFg.style.strokeDashoffset = offset;
+      linearFill.style.width = `${clamped}%`;
+      if (subtitle) progressSub.textContent = subtitle;
+    }
+
+    enhanceBtn.addEventListener("click", async () => {
+      if (!uploadPayloadUrl) return;
+
+      showToast("");
+      ctaWrap.style.display = "none";
+      changePhotoBtn.style.display = "none";
+      progressPanel.classList.add("show");
+      scanOverlay.style.display = "block";
+
+      activeAbort = new AbortController();
+
+      let pct = 6;
+      progressHeading.textContent = "Enhancing Your Photo...";
+      setProgress(pct, "Uploading securely to Cloud GPU...");
+
+      progressInterval = setInterval(() => {
+        if (pct < 92) {
+          pct += Math.floor(Math.random() * 5) + 2;
+          if (pct > 92) pct = 92;
+          const msg = pct < 32
+            ? "Analyzing image & lighting..."
+            : pct < 68
+              ? "AI is working its magic ✨"
+              : "Sharpening 4x HD details...";
+          setProgress(pct, msg);
+        }
+      }, 650);
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            imageBase64: uploadPayloadUrl,
+            mode: selectedMode
+          }),
+          signal: activeAbort.signal
+        });
+
+        clearInterval(progressInterval);
+
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {
+          throw new Error("Unexpected server response. Please try again.");
+        }
+
+        if (!res.ok || !data.enhancedImage) {
+          throw new Error(data.error || "Cloud AI server is busy right now. Please try again.");
+        }
+
+        enhancedDataUrl = data.enhancedImage;
+        progressHeading.textContent = "Enhancement Complete!";
+        setProgress(100, "4x HD Photo Ready ✨");
+
+        setTimeout(() => {
+          revealSlider();
+        }, 380);
+      } catch (err) {
+        clearInterval(progressInterval);
+        scanOverlay.style.display = "none";
+        progressPanel.classList.remove("show");
+        ctaWrap.style.display = "block";
+        changePhotoBtn.style.display = "inline-flex";
+
+        if (err.name === "AbortError") {
+          showToast("⏹ Enhancement stopped by user.", "#fde047");
+        } else {
+          showToast("❌ " + err.message, "#fca5a5");
+        }
+      } finally {
+        activeAbort = null;
+      }
+    });
+
+    stopBtn.addEventListener("click", () => {
+      if (activeAbort) activeAbort.abort();
+      clearInterval(progressInterval);
+    });
+
+    function revealSlider() {
+      scanOverlay.style.display = "none";
+      progressPanel.classList.remove("show");
+      previewImg.style.display = "none";
+      changePhotoBtn.style.display = "none";
+
+      beforeImg.src = originalDataUrl;
+      afterImg.src = enhancedDataUrl;
+      compareStage.style.display = "block";
+      resultBar.classList.add("show");
+      moveSlider(50);
+    }
+
+    let dragging = false;
+
+    function moveSlider(percent) {
+      const p = Math.max(0, Math.min(100, percent));
+      afterMask.style.clipPath = `inset(0 0 0 ${p}%)`;
+      dividerLine.style.left = `${p}%`;
+      dividerKnob.style.left = `${p}%`;
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = compareStage.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      moveSlider(pct);
+    }
+
+    compareStage.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      compareStage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+
+    compareStage.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    compareStage.addEventListener("pointerup", () => { dragging = false; });
+    compareStage.addEventListener("pointercancel", () => { dragging = false; });
+
+    downloadBtn.addEventListener("click", async () => {
+      if (!enhancedDataUrl) return;
+      try {
+        if (enhancedDataUrl.startsWith("http")) {
+          const resp = await fetch(enhancedDataUrl);
+          const blob = await resp.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = `MS_PixelMagic_HD_${Date.now()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+        } else {
+          const a = document.createElement("a");
+          a.href = enhancedDataUrl;
+          a.download = `MS_PixelMagic_HD_${Date.now()}.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      } catch (_) {
+        window.open(enhancedDataUrl, "_blank");
+      }
+    });
+
+    newPhotoBtn.addEventListener("click", () => {
+      originalDataUrl = null;
+      uploadPayloadUrl = null;
+      enhancedDataUrl = null;
+      fileInput.value = "";
+      compareStage.style.display = "none";
+      previewImg.style.display = "none";
+      changePhotoBtn.style.display = "none";
+      resultBar.classList.remove("show");
+      stageBox.classList.remove("has-image");
+      uploadPrompt.style.display = "flex";
+      ctaWrap.style.display = "block";
+      enhanceBtn.disabled = true;
+      showToast("");
+    });
+  </script>
+</body>
+</html>
